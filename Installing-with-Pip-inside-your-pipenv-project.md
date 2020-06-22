@@ -12,5 +12,5 @@ pip install -U git+https://github.com/Rapptz/discord-ext-menus
 
 If you want to do it using pipenv ( which installs everything inside the same project file and makes things cleaner ), you go to your project's directory and then execute this;
 ```py
-pipenv install git+https://github.com/Rapptz/discord-ext-menus#discord-ext-menus
+pipenv install git+https://github.com/Rapptz/discord-ext-menus@master#discord-ext-menus
 ```
