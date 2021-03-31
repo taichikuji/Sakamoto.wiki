@@ -28,7 +28,7 @@ For this, you may want to use these ( link on how to install them included below
 - [Pipenv](https://github.com/pypa/pipenv#installation)
 - [Pyenv](https://github.com/pyenv/pyenv#installation)
 
-Once you have these ready, you **need** to follow the Pipfile dependency versions so that the Bot runs as intended. At the time of creating this Wiki, the Pipfile tells me it needs a version of Python of 3.8 minimum. This means that using Pyenv we can easily install the latest version of 3.8 and move on to the next step.
+Once you have these ready, you **need** to follow the Pipfile dependency versions so that the Bot runs as intended. At the time of creating this Wiki, the Pipfile tells me it needs a version of Python of 3.8 minimum. This means that by using Pyenv we can easily install the latest version of 3.8 and move on to the next step.
 
 Once we have the python version it requires to run, everything is really simple to setup.
 
