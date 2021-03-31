@@ -1,7 +1,13 @@
-There are many ways to get the bot working. The one I use and the easiest one by far is using Docker + Docker Compose combo, but you can run it however you need! In this case I'll show the two ways I'd suggest:
+There are many ways to get the bot working. The one I use and the easiest one by far is using [Docker](https://github.com/taichikuji/Miia-Py/wiki/How-to-get-the-bot-working#docker) + Docker Compose combo, but you can run it however you need!
 
-- Docker
-- Directly onto the machine, using Pipenv
+In my project, I made sure to make it as easy as possible to get the bot running ( for both the developers and for my own sake ). This means that the only thing that you should worry about is having the right tools installed and filling the config.py configuration file. <u>This might very well vary in the future.</u>
+
+The config.py is just a fill-and-done config. Everything is in the example ( config.py.example ), you just need to replace the example text for the token with a genuine token. Since the example file is literally called config.py.example, you **require** to modify the file, removing ".example" from it's name, for the bot to work.
+
+In this case I'll show the two ways I'd suggest:
+
+- [Docker](https://github.com/taichikuji/Miia-Py/wiki/How-to-get-the-bot-working#docker)
+- [Directly onto the machine, using Pipenv](https://github.com/taichikuji/Miia-Py/wiki/How-to-get-the-bot-working#directly-onto-the-machine-using-pipenv)
 
 # Docker
 
@@ -9,10 +15,6 @@ For this method, you will require using **git**. Link on how to install it [here
 Installing Docker heavily depends on the OS you have. If you don't know how to install docker, you should probably start [here.](https://docs.docker.com/engine/install/)
 
 Once you have Docker installed, you need to install Docker Compose, will link how to install it as well [here.](https://docs.docker.com/compose/install/)
-
-Now that we have everything, we can start. In my project, I made sure to make it as easy as possible to get the bot running ( for both the developers and for my own sake ). This means that the only thing that you should worry about is having the right tools installed and filling the config.py configuration file. <u>This might very well vary in the future.</u>
-
-The config.py is just a fill-and-done config. Everything is in the example ( config.py.example ), you just need to replace the example text for the token with a genuine token. Since the example file is literally called config.py.example, you **require** to modify the file, removing ".example" from it's name, for the bot to work.
 
 Once you've done that, you need to give the repull-git.sh permissions to run. This is an important script that allows you to not worry about commands. You just run it, and it should do it's job, which is:
 
