@@ -1,10 +1,25 @@
-There are a couple of things you might want to know before starting to read! These things are:
 
-This project is in constant evolution, so it will not stay in one specific version of Python / Discord.Py.
-This project is OpenSource, but i would highly appreciate if you use my bot or my code, that you could mention me somewhere.
+# Welcome to the Ui-Py Wiki
 
-Thank You! Now I'll provide some of the entries that might be of interest:
+## About Ui
 
-- [How to get the bot working](https://github.com/taichikuji/Miia-Py/wiki/How-to-get-the-bot-working)
-- [Installing new packages and dependencies from git using Pipenv](https://github.com/taichikuji/Miia-Py/wiki/Installing-with-Pip-inside-your-pipenv-project)
-- [Pushing changes and PRs](https://github.com/taichikuji/Miia-Py/wiki/Pushing-changes-and-PRs)
+Ui is a multi-purpose Discord bot written in Python, inspired by the character Ui Hirasawa from the K-On! anime. This bot is designed to be modular, easy to use, and feature-rich.
+
+## Important Notes
+
+- **Active Development**: This project is in constant evolution, so it may change Python/Discord.py versions as updates are released.
+- **Open Source**: While this project is open source under the GNU GPL v3 license, attribution when using the code would be appreciated.
+- **Getting Started**: The guide sections below will help you set up and use the bot.
+
+## Quick Navigation
+
+- [How to get the bot working](https://github.com/taichikuji/Ui-Py/wiki/How-to-get-the-bot-working) - Setup guide for running the bot
+- [Installing dependencies with Pipenv](https://github.com/taichikuji/Ui-Py/wiki/Installing-with-Pip-inside-your-pipenv-project) - Adding new packages to the project
+- [Contributing Guide](https://github.com/taichikuji/Ui-Py/wiki/Pushing-changes-and-PRs) - How to contribute to the project
+- [Command Guide](https://github.com/taichikuji/Ui-Py/wiki/Command-Guide) - List of available commands
+- [Architecture Overview](https://github.com/taichikuji/Ui-Py/wiki/Architecture-Overview) - How the bot is structured
+- [Configuration Guide](https://github.com/taichikuji/Ui-Py/wiki/Configuration-Guide) - How to configure the bot
+
+## Need Help?
+
+If you have questions or need assistance, please open an issue on the [GitHub repo](https://github.com/taichikuji/Ui-Py/issues).
