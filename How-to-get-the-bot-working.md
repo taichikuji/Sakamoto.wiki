@@ -1,41 +1,100 @@
-There are many ways to get the bot working. The one I use and the easiest one by far is using [Docker](https://github.com/taichikuji/Miia-Py/wiki/How-to-get-the-bot-working#docker) + Docker Compose combo, but you can run it however you need!
+# Getting Ui-Py Up and Running
 
-In my project, I made sure to make it as easy as possible to get the bot running ( for both the developers and for my own sake ). This means that the only thing that you should worry about is having the right tools installed and filling the config.py configuration file. <u>This might very well vary in the future.</u>
+There are multiple ways to deploy Ui-Py. This guide covers the recommended methods in order of preference:
 
-The config.py is just a fill-and-done config. Everything is in the example ( config.py.example ), you just need to replace the example text for the token with a genuine token. Since the example file is literally called config.py.example, you **require** to modify the file, removing ".example" from it's name, for the bot to work.
+1. [Using GitHub Container Registry (ghcr.io)](#using-github-container-registry) - The easiest method
+2. [Using Docker Compose](#using-docker-compose) - Simple local deployment
+3. [Using Pipenv](#running-directly-with-pipenv) - For development or non-containerized environments
 
-In this case I'll show the two ways I'd suggest:
+## Prerequisites
 
-- [Docker](https://github.com/taichikuji/Miia-Py/wiki/How-to-get-the-bot-working#docker)
-- [Directly onto the machine, using Pipenv](https://github.com/taichikuji/Miia-Py/wiki/How-to-get-the-bot-working#directly-onto-the-machine-using-pipenv)
+Before starting with any method, you need to:
 
-# Docker
+1. **Create a Discord Bot Application**:
+   - Go to the [Discord Developer Portal](https://discord.com/developers/applications)
+   - Click "New Application" and follow the prompts
+   - Navigate to the "Bot" tab and click "Add Bot"
+   - Under the "Privileged Gateway Intents" section, enable "Message Content Intent"
+   - Copy your bot token (you'll need this later)
 
-For this method, you will require using **git**. Link on how to install it [here.](https://git-scm.com/book/en/v2/Getting-Started-Installing-Git)
-Installing Docker heavily depends on the OS you have. If you don't know how to install docker, you should probably start [here.](https://docs.docker.com/engine/install/)
+2. **Invite the bot to your server**:
+   - In the Developer Portal, go to OAuth2 > URL Generator
+   - Select "bot" and "applications.commands" scopes
+   - Select the permissions your bot needs (recommended: "Send Messages", "Use Slash Commands", "Manage Messages")
+   - Copy the generated URL, paste it in your browser, and add the bot to your server
 
-Once you have Docker installed, you need to install Docker Compose, will link how to install it as well [here.](https://docs.docker.com/compose/install/)
+## Using GitHub Container Registry
 
-Once you've done that, you need to give the repull-git.sh permissions to run. This is an important script that allows you to not worry about commands. You just run it, and it should do it's job, which is:
+The simplest way to get the bot running is to use the pre-built Docker image from GitHub Container Registry:
 
-1. It removes / stops older versions of the Docker Container for the project if found.
-2. It pulls from the repository the latest version of the project.
-3. It builds the newer version of the project inside of Docker through Docker Compose.
-4. It starts the Docker Container. It should work as intented.
+```bash
+# Pull the image
+docker pull ghcr.io/taichikuji/ui-py:latest
 
-# Directly onto the machine, using Pipenv
-Even if it's not as simple, using Pipenv makes everything a breeze once you have everything ready.
+# Run the container with your bot token
+docker run -e TOKEN="YOUR_BOT_TOKEN" ghcr.io/taichikuji/ui-py:latest
+```
 
-For this, you may want to use these ( link on how to install them included below ):
-- [Pipenv](https://github.com/pypa/pipenv#installation)
-- [Pyenv](https://github.com/pyenv/pyenv#installation)
+## Using Docker Compose
 
-Once you have these ready, you **need** to follow the Pipfile dependency versions so that the Bot runs as intended. At the time of creating this Wiki, the Pipfile tells me it needs a version of Python of 3.8 minimum. This means that by using Pyenv we can easily install the latest version of 3.8 and move on to the next step.
+For local deployment with Docker Compose:
 
-Once we have the python version it requires to run, everything is really simple to setup.
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/taichikuji/Ui-Py.git
+   cd Ui-Py
+   ```
 
-First, we do this: ```pipenv sync``` ,
+2. Set your bot token as an environment variable:
+   ```bash
+   export TOKEN='YOUR_BOT_TOKEN_HERE'
+   ```
 
-then... we wait... and should be done after it finishes the installation.
+3. Deploy with the script:
+   ```bash
+   ./deploy-dc.sh
+   ```
 
-To run the bot through pipenv, you run it using ```pipenv run python main.py``` .
+This script will:
+- Stop any previous instances of the bot
+- Pull the latest code from the repository
+- Build the Docker image
+- Start the bot container
+
+## Running Directly with Pipenv
+
+For development or non-containerized environments:
+
+1. Clone the repository:
+   ```bash
+   git clone https://github.com/taichikuji/Ui-Py.git
+   cd Ui-Py
+   ```
+
+2. Ensure you have the correct Python version installed (see Pipfile):
+   ```bash
+   # Currently requires Python 3.12
+   pyenv install 3.12
+   pyenv local 3.12
+   ```
+
+3. Install dependencies:
+   ```bash
+   pip install pipenv
+   pipenv sync
+   ```
+
+4. Run the bot:
+   ```bash
+   export TOKEN='YOUR_BOT_TOKEN_HERE'
+   pipenv run python main.py
+   ```
+
+## Troubleshooting
+
+- **Bot not responding?** Check if you enabled the "Message Content Intent" in the Discord Developer Portal.
+- **Import errors?** Make sure you've installed all dependencies with `pipenv sync`.
+- **Permission errors with Docker?** Try running the commands with `sudo`.
+- **Connection issues?** Check your internet connection and verify that your bot token is correct.
+
+Need more help? Create an [issue on GitHub](https://github.com/taichikuji/Ui-Py/issues).
