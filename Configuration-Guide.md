@@ -9,6 +9,7 @@ Ui-Py uses environment variables for configuration. The following variables are 
 | Variable | Required | Description |
 |----------|----------|-------------|
 | `TOKEN` | Required | Your Discord bot token |
+| `STEAM_TOKEN` | Optional | Steam API token |
 
 ### Setting Environment Variables
 
