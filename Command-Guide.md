@@ -66,14 +66,74 @@ The bot automatically converts various media links to their embeddable alternati
 - Twitter/X links → fxtwitter.com
 - Bluesky links → fxbsky.app
 - TikTok links → vm.tnktok.com
-- Instagram links → ddinstagram.com
+- Instagram links → g.embedez.com
 - Pixiv links → phixiv.net
 - YouTube shorts → youtu.be
 - Reddit links → vxreddit.com
 
-### `/music`
-*Music-related commands are still in development.*
-- Check back later for updates on music playback functionality.
+### Music Commands
+The bot can play music from YouTube in a voice channel.
+
+#### `/play`
+Plays a song from a YouTube URL or search query.
+- **Usage**: `/play <query>`
+- **Parameters**:
+  - `query`: A YouTube URL or a search term.
+- **Example**: `/play Never Gonna Give You Up`
+
+#### `/stop`
+Stops the music and disconnects the bot from the voice channel.
+- **Usage**: `/stop`
+
+#### `/pause`
+Pauses the currently playing music.
+- **Usage**: `/pause`
+
+#### `/resume`
+Resumes the paused music.
+- **Usage**: `/resume`
+
+#### `/queue`
+Shows the current music queue.
+- **Usage**: `/queue`
+
+#### `/skip`
+Skips the current song and plays the next one in the queue.
+- **Usage**: `/skip`
+
+#### `/shuffle`
+Shuffles the songs in the queue.
+- **Usage**: `/shuffle`
+
+### Nintendo Commands
+The bot can store your Nintendo Switch Friend Code and share it with others.
+
+#### `/link-nintendo`
+Links your Discord account to your Nintendo Switch Friend Code.
+- **Usage**: `/link-nintendo <nintendo_id>`
+- **Parameters**:
+  - `nintendo_id`: Your Friend Code (e.g., `SW-1234-5678-9012`)
+- **Example**: `/link-nintendo SW-0000-0000-0000`
+
+#### `/share`
+Shares your linked Nintendo Switch Friend Code in the channel.
+- **Usage**: `/share`
+- **Example**: `/share` → "Here's my Nintendo Switch Friend ID! `SW-0000-0000-0000`"
+
+### Steam Commands
+The bot can link your Steam account to find and share game lobbies.
+
+#### `/link-steam`
+Links your Discord account to your Steam account using your SteamID64 or vanity URL.
+- **Usage**: `/link-steam <steam_identifier>`
+- **Parameters**:
+  - `steam_identifier`: Your SteamID64 or vanity URL/profile link.
+- **Example**: `/link-steam 76561198000000000` or `/link-steam https://steamcommunity.com/id/your-vanity-url/`
+
+#### `/lobby`
+Generates a Steam lobby invite link for the game you are currently playing.
+- **Usage**: `/lobby`
+- **Example**: `/lobby` → Generates an embed with a link to join the game lobby.
 
 ## Permission Requirements
 
