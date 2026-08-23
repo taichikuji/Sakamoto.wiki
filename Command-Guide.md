@@ -1,6 +1,8 @@
-# Ui-Py Command Guide
+# Sakamoto Command Guide
 
 This guide provides detailed information about all commands available in the Ui-Py Discord bot. All commands are implemented as Discord slash commands, so they can be accessed by typing `/` in Discord chat.
+
+### Note: May be outdated. Please report it if so, so that I can add it.
 
 ## System Commands
 
