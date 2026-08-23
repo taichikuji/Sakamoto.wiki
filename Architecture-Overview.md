@@ -1,26 +1,26 @@
-# Ui-Py Architecture Overview
+# Sakamoto Architecture Overview
 
-This document explains the architecture and structure of the Ui-Py Discord bot, helping developers understand how the various components work together.
+This document explains the architecture and structure of the project, helping developers understand how the various components work together.
 
 ## High-Level Overview
 
-Ui-Py is built using the [discord.py](https://discordpy.readthedocs.io/) library and follows a modular design pattern. The bot is structured as follows:
+Sakamoto is built using the [discord.py](https://discordpy.readthedocs.io/) library and follows a modular design pattern. The bot is structured as follows:
 
 ```
-Ui-Py/
+Sakamoto/
 ├── main.py              # Entry point and core bot class
-├── functions/           # Command modules organized by category
-│   ├── system/          # Core system commands
-│   └── tool/            # Utility and feature-specific commands
-├── media/               # Static media files
-└── Wiki/                # Documentation
+├── extensions/          # Command modules organized by category
+│   ├── core/            # Core system commands
+│   └── <...>/           # Several amount of folders which represent each domain
+│       └── <...>.py     # The modules themselves which are loaded upon boot
+└── media/               # Static media files
 ```
 
 ## Core Components
 
-### Main Bot Class (UiPy)
+### Main Bot Class (Sakamoto)
 
-The `UiPy` class in `main.py` is the central component that:
+The `Sakamoto` class in `main.py` is the central component that:
 
 1. Initializes the bot with the necessary intents
 2. Sets up an HTTP session for web requests
@@ -31,10 +31,10 @@ The bot uses `commands.AutoShardedBot` from discord.py, which automatically mana
 
 ### Extension System
 
-Commands are organized as extensions (cogs) in the `functions/` directory, categorized by their purpose:
+Commands are organized as extensions (cogs) in the `extensions/` directory, categorized by their purpose:
 
-- `functions/system/` - Core functionality and admin commands
-- `functions/tool/` - User-facing features and utilities
+- `functions/core/` - Core functionality and admin commands
+- `functions/<...>/` - User-facing features and utilities
 
 Each extension follows a standard structure:
 1. A class that inherits from `commands.Cog`
@@ -48,7 +48,7 @@ from discord import app_commands, Interaction
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from main import UiPy
+    from main import Sakamoto
 
 class MyCog(commands.Cog):
     def __init__(self, bot: "UiPy"):
@@ -61,13 +61,13 @@ class MyCog(commands.Cog):
     async def my_command(self, interaction: Interaction):
         await interaction.response.send_message("Hello, world!")
 
-async def setup(bot: "UiPy"):
+async def setup(bot: "Sakamoto"):
     await bot.add_cog(MyCog(bot))
 ```
 
 ## Command Handling
 
-Ui-Py uses Discord's slash commands system for all user interactions, which provides:
+Sakamoto uses Discord's slash commands system for all user interactions, which provides:
 - Better user experience with command auto-completion
 - Structured parameter input
 - Integrated permission system
@@ -93,18 +93,18 @@ Dependencies are managed using Pipenv, with:
 
 ## Deployment
 
-Ui-Py is designed to be deployed in a Docker container, with:
+Sakamoto is designed to be deployed in a Docker container, with:
 - `Dockerfile`: Multi-stage build for smaller images
 - `docker-compose.yml`: Simple orchestration
-- `deploy-dc.sh`: Deployment script
+- `init-docker.sh`: Deployment script
 
 This containerized approach ensures consistent execution across different environments.
 
 ## Adding New Features
 
-To add a new feature to Ui-Py:
+To add a new feature to Sakamoto:
 
-1. Create a new Python file in the appropriate subdirectory of `functions/`
+1. Create a new Python file in the appropriate subdirectory of `extensions/`
 2. Define a cog class with your commands
 3. Implement a `setup` function
 4. Test locally with the guild sync command
@@ -112,7 +112,7 @@ To add a new feature to Ui-Py:
 
 ## Best Practices
 
-When extending Ui-Py, follow these guidelines:
+When extending Sakamoto, follow these guidelines:
 
 1. **Keep commands organized** by purpose and category
 2. **Use type hints** for better code quality
